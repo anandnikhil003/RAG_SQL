@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- login.html = the login page. Same structure idea as index.html, but no division dropdown. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log in</title>
+  <!-- Re-use the same look as the sign-up page -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Log in</h1>
+
+    <form id="login-form">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="dummy1@company.com" required />
+
+      <label for="password">Password</label>
+      <div class="password-row">
+        <input type="password" id="password" required />
+        <button type="button" id="toggle-password" class="toggle">Show</button>
+      </div>
+
+      <button type="submit">Log in</button>
+    </form>
+
+    <!-- script: login.js writes the result here -->
+    <p id="message"></p>
+
+    <!-- A normal link to the other page -->
+    <p class="link">No account yet? <a href="index.html">Sign up</a></p>
+  </main>
+
+  <!-- Order matters: config.js (API_BASE) and common.js (helpers) before login.js uses them -->
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

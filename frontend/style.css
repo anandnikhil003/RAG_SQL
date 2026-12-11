@@ -1,0 +1,92 @@
+/* style.css = the LOOK of the page. Each block is: selector { property: value; } */
+
+/* "body" = the whole page */
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  margin: 0;
+  /* Flexbox: centre the card horizontally and vertically */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;           /* vh = % of screen height; 100vh = full screen */
+}
+
+/* ".card" = any element with class="card" (our <main>) */
+.card {
+  background: white;
+  padding: 2rem;               /* rem = relative to the base font size */
+  width: 320px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Make inputs and the dropdown fill the card's width */
+input, select, button {
+  width: 100%;
+  padding: 0.6rem;
+  margin-top: 0.3rem;
+  margin-bottom: 1rem;
+  box-sizing: border-box;      /* padding counts inside the width, so nothing overflows */
+}
+
+button {
+  background: #c8102e;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Password input + Show/Hide button side by side */
+.password-row {
+  display: flex;               /* children (input, button) are laid out in one row */
+}
+
+.password-row input {
+  flex: 1;                     /* input takes all the space the button doesn't need */
+}
+
+/* The Show/Hide button: small, grey, only as wide as its text */
+.toggle {
+  width: auto;
+  margin-left: 0.4rem;
+  background: #666;
+}
+
+/* Greyed-out look while the request is being sent */
+button:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+/* The small "Log in / Sign up" link under the form */
+.link {
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* A link that looks like a button (used for "Open data assistant" on the welcome page) */
+.button-link {
+  display: block;              /* full width, like the buttons */
+  margin-bottom: 1rem;
+  padding: 0.6rem;
+  background: #1f2937;         /* dark, so it stands apart from the red Log out button */
+  color: white;
+  text-align: center;
+  text-decoration: none;       /* no underline */
+  border-radius: 4px;
+}
+
+/* The "coming soon" line on the welcome page */
+.coming-soon {
+  margin: 1.5rem 0;
+  padding: 0.8rem;
+  background: #f2f2f2;
+  border-radius: 4px;
+  text-align: center;
+}
+
+/* Message colours. script.js adds one of these two classes. */
+.success { color: #1a7f37; }
+.error   { color: #b42318; }

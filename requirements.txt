@@ -1,0 +1,16 @@
+# Database driver: lets Python talk to PostgreSQL (the "-binary" version needs no compiler)
+psycopg2-binary
+# Reads secrets (DB host, password, API keys...) from the .env file
+python-dotenv
+# Backend web framework: receives the browser's requests
+fastapi
+# The server program that actually runs a FastAPI app
+uvicorn
+# Hashes passwords so we never store them in plain text
+bcrypt
+# Lets FastAPI/pydantic check that a string looks like a real email address
+email-validator
+# Sends HTTP requests from Python: used to call the Azure OpenAI endpoints
+httpx
+# Parses SQL into a tree so the agent's SQL can be checked safely (pure Python)
+sqlglot

@@ -1,0 +1,49 @@
+# .gitignore = the list of files git must NEVER track.
+# One pattern per line. A trailing "/" means "a folder". "*" means "anything".
+# Note: this only stops files from being ADDED. A file already committed stays tracked until
+# you run:  git rm --cached <file>
+
+# ---- Secrets (API keys, database passwords). NEVER commit these.
+.env
+.env.*
+# ...but .env.example holds only setting NAMES, so it is safe and useful to share.
+!.env.example
+
+# ---- Virtual environment: hundreds of MB, rebuilt from requirements.txt by each developer.
+venv/
+.venv/
+
+# ---- Python's compiled bytecode (the __pycache__ folders). Rebuilt automatically.
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ---- Not needed to RUN the product, so kept off GitHub on purpose (local only).
+#      Everything below still works normally on this machine - git simply doesn't track it.
+#      To start sharing any of these, delete its line here and run:  git add <folder>
+#      NOTE: a "#" only starts a comment at the START of a line. "docs/  # notes" would be read
+#      as a literal path containing spaces and would match nothing, so keep comments above.
+
+# implementation notes, architecture doc, code walkthrough
+docs/
+# eval suite (questions, graders, runner) + its results
+evals/
+# layer-by-layer test scripts
+scripts/
+# local DB inspection helpers
+list_tables.py
+test_db_connection.py
+
+# ---- Eval runs: these JSON files contain real query RESULTS (database rows), and they are
+#      run artifacts, not source code. Kept local even if evals/ is ever shared.
+evals/results/
+
+# ---- Editor / OS clutter
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# ---- Logs and temporary files
+*.log
+*.tmp

@@ -1,0 +1,120 @@
+/* chat.css = styles used only by chat.html (shared styles stay in style.css). */
+
+/* A wider card than the login pages */
+.chat-card {
+  width: 720px;
+  max-width: 95vw;             /* never wider than 95% of the screen */
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;   /* title left, email + link right */
+  align-items: baseline;
+}
+
+.chat-header span {
+  font-size: 0.9rem;
+}
+
+/* Example question buttons: small grey pills */
+.examples {
+  display: flex;
+  flex-wrap: wrap;             /* wrap onto the next line when there's no room */
+  gap: 0.4rem;
+}
+
+.example {
+  width: auto;
+  margin: 0;
+  padding: 0.3rem 0.6rem;
+  background: #eee;
+  color: #333;
+  font-size: 0.8rem;
+  border-radius: 999px;        /* fully rounded ends */
+}
+
+/* The conversation area: fixed height, scrolls when long */
+.messages {
+  height: 420px;
+  overflow-y: auto;
+  margin: 1rem 0;
+  padding: 0.5rem;
+  background: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+/* One message */
+.bubble {
+  max-width: 85%;
+  margin: 0.5rem 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  white-space: pre-wrap;       /* keep line breaks from the answer */
+  line-height: 1.4;
+}
+
+.bubble.user {
+  margin-left: auto;           /* push the user's messages to the right */
+  background: #c8102e;
+  color: white;
+}
+
+.bubble.assistant {
+  background: white;
+  border: 1px solid #ddd;
+}
+
+.bubble.thinking {
+  color: #777;
+  font-style: italic;
+}
+
+/* "Show SQL" fold-out under an answer */
+.bubble details {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  white-space: normal;
+}
+
+.bubble pre {
+  background: #f4f4f4;
+  padding: 0.5rem;
+  overflow-x: auto;            /* long SQL scrolls sideways instead of breaking the layout */
+  white-space: pre-wrap;
+}
+
+.bubble table {
+  border-collapse: collapse;
+  margin: 0.3rem 0 0.8rem;
+}
+
+.bubble th, .bubble td {
+  border: 1px solid #ddd;
+  padding: 0.2rem 0.4rem;
+  text-align: left;
+}
+
+/* Text box + Send button in one row */
+.chat-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chat-form textarea {
+  flex: 1;
+  padding: 0.6rem;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.chat-form button {
+  width: auto;
+  margin: 0;
+  padding: 0 1.2rem;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: #666;
+}

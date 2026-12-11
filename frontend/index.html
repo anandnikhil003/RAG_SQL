@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- index.html = the STRUCTURE of the page (what elements exist). -->
+<html lang="en">
+<head>
+  <!-- Text encoding, so special characters display correctly -->
+  <meta charset="UTF-8" />
+  <!-- Makes the page scale properly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Text shown on the browser tab -->
+  <title>Sign up</title>
+  <!-- Load the styling (colours, spacing) from style.css -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Create account</h1>
+
+    <!-- A <form> groups inputs. JavaScript (script.js) listens for its "submit" event. -->
+    <form id="signup-form">
+
+      <!-- "for" links the label to the input with the same id, so clicking the label focuses the input -->
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="dummy1@company.com" required />
+
+      <label for="password">Password (8 to 72 characters)</label>
+      <!-- The input and the Show/Hide button sit side by side inside this wrapper -->
+      <div class="password-row">
+        <!-- type="password" hides what is typed; script.js switches it to "text" to reveal it -->
+        <input type="password" id="password" minlength="8" maxlength="72" required />
+        <!-- type="button" = clicking it does NOT submit the form -->
+        <button type="button" id="toggle-password" class="toggle">Show</button>
+      </div>
+
+      <label for="division">Division</label>
+      <!-- The <option> items are added by script.js after it loads them from the backend -->
+      <select id="division" required>
+        <option value="">Loading divisions...</option>
+      </select>
+
+      <button type="submit">Sign up</button>
+    </form>
+
+    <!-- Empty on purpose: script.js writes success / error messages here -->
+    <p id="message"></p>
+
+    <!-- A normal link to the login page -->
+    <p class="link">Already have an account? <a href="login.html">Log in</a></p>
+  </main>
+
+  <!-- Load the behaviour (JavaScript). Placed at the end so the elements above already exist. -->
+  <!-- Order matters: config.js (API_BASE) and common.js (helpers) before script.js uses them -->
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

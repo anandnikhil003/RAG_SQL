@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- welcome.html = the page shown after a successful login. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Welcome</h1>
+
+    <!-- The <span> elements are empty on purpose: welcome.js fills them in -->
+    <p>Email: <strong><span id="user-email"></span></strong></p>
+    <p>Your division: <strong><span id="user-division"></span></strong></p>
+
+    <p class="coming-soon">The full product is coming soon.</p>
+
+    <!-- Preview of the first feature: the data assistant (chat.html).
+         An <a> link styled to look like a button (class "button-link" in style.css). -->
+    <a class="button-link" href="chat.html">Open data assistant (preview)</a>
+
+    <!-- "Log out" just forgets the saved details and goes back to the login page -->
+    <button type="button" id="logout">Log out</button>
+  </main>
+
+  <script src="welcome.js"></script>
+</body>
+</html>
